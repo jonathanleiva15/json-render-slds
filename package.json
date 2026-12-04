@@ -1,0 +1,30 @@
+{
+  "name": "json-render-slds",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Catálogo y registro de json-render con el markup de los blueprints de SLDS (Salesforce Lightning Design System), para maquetar pantallas de Salesforce en React, más el armado en streaming.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@json-render/core": "^0.23.2",
+    "@json-render/react": "^0.23.2",
+    "@salesforce-ux/design-system": "^2.264.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^4.0.0"
+  }
+}

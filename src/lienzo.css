@@ -1,0 +1,102 @@
+/* Estilos del lienzo SLDS: viven dentro del iframe, junto al CSS de SLDS, sin tocar el shell. */
+html, body { margin: 0; background: #f3f3f3; }
+body { padding: 0.75rem; }
+.my-app { background: var(--slds-g-color-surface-container-2, #f3f3f3); border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  border-radius: 0.25rem; overflow: hidden; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); }
+.my-lienzo { padding: 0.75rem; }
+.my-vacio { padding: 2rem; text-align: center; }
+.my-pantalla { display: flex; flex-direction: column; gap: 0.75rem; }
+.my-columna { display: flex; flex-direction: column; gap: 0.75rem; }
+.my-origen { color: #706e6b; font-style: italic; }
+.my-bloque { background: var(--slds-g-color-surface-1, #fff); border-radius: 0.25rem; }
+.my-bloque.slds-path, .my-bloque > .slds-path { padding: 0.5rem; }
+.my-pendiente { padding: 0 0.75rem 0.5rem; color: #8c4b02; }
+.my-detalle, .my-lista { background: var(--slds-g-color-surface-1, #fff); border-radius: 0.25rem; padding: 0.25rem 0.75rem 0.75rem; }
+.my-lista { padding: 0; overflow: hidden; }
+/* La tabla se desplaza de costado en ventana angosta (antes se cortaba: la mesa no podía leer «Origen» ni «Nota»). */
+.my-tabla-scroll { overflow-x: auto; }
+.my-celda-nota { width: 24rem; white-space: normal; line-height: 1.35; }
+.my-celda-valores { width: 12rem; white-space: normal; line-height: 1.35; }
+.my-celda-corta { white-space: nowrap; }
+.my-lista .slds-page-header { border-radius: 0; }
+.my-opciones { color: #706e6b; font-weight: 400; }
+.my-ayuda { color: #8c4b02; }
+.my-insignias { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.my-tarjeta-alerta { border-color: #fe9339; }
+.slds-tabs_default.my-bloque { padding: 0 0.75rem 0.5rem; }
+
+/* El formulario de alta se ve como el modal de Salesforce, pero dentro del lienzo (no tapa la app). */
+.my-modal-estatico { position: static; display: block; }
+.my-modal-estatico .slds-modal__container { margin: 0 auto; padding: 0; width: 100%; max-width: 46rem; height: auto; }
+.my-modal-estatico .slds-modal__content { overflow: visible; }
+
+/* Lo que cambió en la última actualización */
+.my-reciente { animation: my-brillo 2.4s ease-out; }
+@keyframes my-brillo { 0% { box-shadow: inset 0 -3px 0 #0176d3; background: #e5f0fb; } 100% { box-shadow: none; } }
+
+/* La rejilla de la página de registro (principal + lateral) no se sale del lienzo */
+.my-pantalla > .slds-grid.slds-gutters_small { margin-left: 0; margin-right: 0; }
+.my-pantalla > .slds-grid > .slds-col:first-child { padding-left: 0; }
+.my-pantalla > .slds-grid > .slds-col:last-child { padding-right: 0; }
+
+/* Lo que dijo el cliente frente a lo que es ejemplo */
+.my-dicho { display: inline-flex; vertical-align: middle; margin-left: 0.15rem; cursor: help; }
+.my-campo-dicho .slds-form-element__label { font-weight: 700; color: var(--slds-g-color-on-surface-3, #181818); }
+.my-maqueta { color: #706e6b; font-size: 0.75rem; }
+.my-maqueta-boton { cursor: not-allowed; }
+
+
+/* Las pestañas de la app se desplazan de costado cuando no entran (con letra grande pasaba hasta a 1440 px) */
+.slds-context-bar__secondary { overflow-x: auto; min-width: 0; scrollbar-width: thin;
+  /* pista de que hay más pestañas a la derecha: el borde se desvanece */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+.slds-context-bar__secondary .slds-grid { flex-wrap: nowrap; }
+.slds-context-bar__item { white-space: nowrap; }
+/* Ventana angosta: el nombre de la app arriba y las pestañas abajo */
+@media (max-width: 700px) {
+  body { padding: 0.5rem; }
+  .slds-context-bar { height: auto; flex-wrap: wrap; }
+  .slds-context-bar__secondary { max-width: 100%; }
+}
+/* Una pieza marcada desde la transcripción o el panel */
+.my-senalada { outline: 3px solid #0176d3; outline-offset: 2px; border-radius: 0.25rem; transition: outline-color 1.2s; }
+/* Lo que no dijo el cliente: valor de ejemplo */
+.my-ejemplo { color: #706e6b; }
+.my-etiqueta-ejemplo { display: inline-block; margin-left: 0.25rem; padding: 0 0.3rem; border-radius: 0.2rem; background: #f3f3f3; color: #5c5c5c; font-size: 0.6875rem; font-weight: 400; }
+.my-texto-lineas { white-space: pre-line; }
+
+/* Biblioteca de componentes: el ejemplo con aire alrededor y la grilla de íconos. */
+.my-biblioteca-ejemplo { padding: 0.75rem; }
+.my-iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.5rem; padding: 0.75rem; }
+.my-icono-celda { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--slds-g-color-surface-container-1, #fff);
+  border: 1px solid var(--slds-g-color-border-1, #e5e5e5); border-radius: var(--slds-g-radius-border-2, 0.25rem); min-width: 0; }
+.my-icono-celda .slds-text-body_small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Patrones del equipo (biblioteca). Sin blueprint propio: indicadores, Kanban y los pasos del asistente. */
+.my-indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--slds-g-spacing-3, 0.75rem); padding-bottom: var(--slds-g-spacing-3, 0.75rem); }
+.my-indicador { min-width: 0; padding: var(--slds-g-spacing-3, 0.75rem); border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem); background: var(--slds-g-color-surface-container-1, #fff); }
+.my-indicador-valor { margin: var(--slds-g-spacing-1, 0.25rem) 0; font-variant-numeric: tabular-nums; }
+.my-indicador_exito .my-indicador-valor { color: var(--slds-g-color-success-1, #2e844a); }
+.my-indicador_alerta .my-indicador-valor { color: var(--slds-g-color-warning-1, #8c4b02); }
+.my-indicador_error .my-indicador-valor { color: var(--slds-g-color-error-1, #ba0517); }
+.my-indicador_info .my-indicador-valor { color: var(--slds-g-color-accent-2, #0b5cab); }
+
+.my-kanban { display: flex; gap: var(--slds-g-spacing-3, 0.75rem); overflow-x: auto; padding: var(--slds-g-spacing-3, 0.75rem) 0; align-items: flex-start; }
+.my-kanban-columna { flex: 1 0 10.5rem; min-width: 10.5rem; background: var(--slds-g-color-surface-container-2, #f3f3f3);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem); padding: var(--slds-g-spacing-2, 0.5rem); }
+.my-kanban-cabecera { padding: 0 var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem); }
+.my-kanban-tarjetas { display: grid; gap: var(--slds-g-spacing-2, 0.5rem); }
+.my-kanban-tarjeta { margin: 0; padding: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-3, 0.75rem); background: var(--slds-g-color-surface-container-1, #fff);
+  border: 1px solid var(--slds-g-color-border-1, #e5e5e5); border-radius: var(--slds-g-radius-border-2, 0.25rem); }
+
+.my-asistente-progreso { margin: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-3, 0.75rem); max-width: none; }
+/* slds-progress__list trae height: 100% y en el lienzo toma el alto de la tarjeta */
+.my-asistente-progreso > ol { height: auto; min-height: 1.5rem; }
+.my-asistente-pasos { display: flex; flex-wrap: wrap; gap: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-4, 1rem); }
+.my-asistente-actual { font-weight: var(--slds-g-font-weight-bold, 700); }
+.my-asistente-pie { display: flex; justify-content: flex-end; gap: var(--slds-g-spacing-2, 0.5rem); }
+
+.my-guia-etapa { padding: var(--slds-g-spacing-4, 1rem); border: 1px solid var(--slds-g-color-border-1, #e5e5e5); border-radius: var(--slds-g-radius-border-2, 0.25rem); }
+.my-guia-campos { display: grid; gap: var(--slds-g-spacing-2, 0.5rem); }
