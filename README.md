@@ -1,37 +1,44 @@
 # json-render + SLDS
 
-Catálogo y registro de [json-render](https://github.com/vercel-labs/json-render) (0.23.2) hechos con el markup de los
-blueprints de **SLDS** (Salesforce Lightning Design System 2.264), para maquetar pantallas de Salesforce en React sin
-LWC: páginas de registro, listas, relacionadas, path, Kanban, formularios y más. Más las piezas para que el spec se arme
-**en streaming** a medida que lo genera un modelo, lo más rápido posible.
+**English** · [Español](README.es.md)
 
-Salió del prototipo «Pantallas en vivo» (maquetas que se arman mientras se cuenta un proceso en una reunión). Acá queda
-solo lo reutilizable: ni la app, ni el modelo, ni el audio. Todos los datos de los ejemplos son inventados.
+A [json-render](https://github.com/vercel-labs/json-render) (0.23.2) catalog and registry built from the markup of the
+**SLDS** blueprints (Salesforce Lightning Design System 2.264), to mock up Salesforce screens in React without LWC:
+record pages, list views, related lists, path, Kanban, forms and more. It also includes the pieces that let the spec
+build **while streaming** as a model generates it, as fast as possible.
+
+It comes from the «Pantallas en vivo» prototype (mockups that build while someone explains a process in a meeting).
+Only the reusable parts are here: no app, no model, no audio. All example data is made up.
+
+The component names and the example content are in Spanish, because the prototype was built for Spanish-speaking
+teams.
 
 ```powershell
 npm install
-npm run dev     # demo en http://localhost:5341
+npm run dev     # demo at http://localhost:5341
 npm test
 ```
 
-## Qué hay
+## What's inside
 
-| Archivo | Qué es |
+| File | What it is |
 |---|---|
-| `src/catalogo.ts` | El catálogo (`defineCatalog` con zod): 19 componentes y sus props |
-| `src/registro.tsx` | El registro React (`defineRegistry`): cada componente con las clases `slds-*` del blueprint y los íconos de los sprites oficiales |
-| `src/LienzoSlds.tsx` + `src/lienzo.css` | El lienzo: un iframe con el CSS de SLDS, para que no pise tu app y tu app no deforme la maqueta. Los componentes entran por un portal, así comparten estado y contexto |
-| `src/marco.ts` | `conClaves(spec)`: pone la clave de cada pieza en `props.clave` para poder resaltarla (json-render no se la pasa al componente) |
-| `src/streaming/parches.ts` | `parchesEntre(antes, despues)` (diff a parches RFC 6902 en orden de árbol) y `respuestaEnVivo()` (una `Response` para `useUIStream` que se llena paso a paso) |
-| `src/streaming/parcial.ts` | `Cortador`: corta un JSON que llega en streaming en el último ítem completo de cada lista de primer nivel y lo cierra, para usar lo que ya llegó |
-| `src/ejemplos.ts` | Un spec de ejemplo por componente y variante (24 entradas), con el blueprint en que se basa y cómo se construye en Salesforce |
-| `src/demo/` | La galería: cada ejemplo en el lienzo, y «Ver cómo se arma en streaming» |
+| `src/catalogo.ts` | The catalog (`defineCatalog` with zod): 19 components and their props |
+| `src/registro.tsx` | The React registry (`defineRegistry`): each component with the blueprint's `slds-*` classes and the icons from the official sprites |
+| `src/LienzoSlds.tsx` + `src/lienzo.css` | The canvas: an iframe with the SLDS CSS, so it doesn't clash with your app and your app doesn't distort the mockup. Components go in through a portal, so they share state and context |
+| `src/marco.ts` | `conClaves(spec)`: puts each element's key in `props.clave` so it can be highlighted (json-render doesn't pass the key to the component) |
+| `src/streaming/parches.ts` | `parchesEntre(before, after)` (diff to RFC 6902 patches in tree order) and `respuestaEnVivo()` (a `Response` for `useUIStream` that fills step by step) |
+| `src/streaming/parcial.ts` | `Cortador`: cuts a JSON that arrives in chunks at the last complete item of each top-level list and closes it, so you can use what already arrived |
+| `src/ejemplos.ts` | An example spec per component and variant (24 entries), with the blueprint it's based on and how it's built in Salesforce |
+| `src/demo/` | The gallery: each example on the canvas, plus «Ver cómo se arma en streaming» (watch it build while streaming) |
 
-Componentes: `Aplicacion`, `Pantalla`, `Columna`, `EncabezadoRegistro`, `Path`, `DetalleRegistro`, `ListaRelacionada`,
-`VistaLista`, `FormularioAlta`, `Tarjeta`, `Pestanas`, `Insignia`, `Indicadores`, `Cronologia`, `Asistente`,
-`GuiaEtapa`, `Kanban`, `PanelAgente`, `Faltantes`.
+Components: `Aplicacion` (app), `Pantalla` (screen), `Columna` (column), `EncabezadoRegistro` (record header), `Path`,
+`DetalleRegistro` (record detail), `ListaRelacionada` (related list), `VistaLista` (list view), `FormularioAlta`
+(create form), `Tarjeta` (card), `Pestanas` (tabs), `Insignia` (badge), `Indicadores` (KPIs), `Cronologia` (activity
+timeline), `Asistente` (step wizard), `GuiaEtapa` (stage guidance), `Kanban`, `PanelAgente` (agent panel), `Faltantes`
+(missing fields).
 
-## Uso
+## Usage
 
 ```tsx
 import { createStateStore, JSONUIProvider, Renderer } from '@json-render/react'
@@ -40,46 +47,47 @@ import { LienzoSlds } from './LienzoSlds'
 import { conClaves } from './marco'
 
 const store = createStateStore({})
-const spec = conClaves(miSpec) // root: un elemento Aplicacion con hijos Pantalla
+const spec = conClaves(mySpec) // root: an Aplicacion element with Pantalla children
 
-<LienzoSlds titulo="Maqueta">
+<LienzoSlds titulo="Mockup">
   <JSONUIProvider registry={registry} store={store}>
-    <Vista.Provider value={vista /* memoizado, ver abajo */}>
+    <Vista.Provider value={vista /* memoized, see below */}>
       <Renderer spec={spec} registry={registry} loading={false} />
     </Vista.Provider>
   </JSONUIProvider>
 </LienzoSlds>
 ```
 
-`Vista` lleva qué pantalla se ve, el índice de pantallas (`titulos`), qué piezas resaltar (`recientes`, `senalada`) y
-qué hacer cuando tocan un botón de la maqueta. La demo (`src/demo/App.tsx`) es el ejemplo completo.
+`Vista` holds which screen is shown, the screen index (`titulos`), which pieces to highlight (`recientes`, `senalada`)
+and what to do when someone clicks a button in the mockup. The demo (`src/demo/App.tsx`) is the full example.
 
-## Streaming: lo que aprendimos para que sea rápido
+## Streaming: what we learned to make it fast
 
-Medido en el prototipo con Gemini 3.5 Flash-Lite: el 70–80 % de cada actualización era esperar la respuesta entera del
-modelo. Render, diff y armado del spec suman menos de 25 ms aun con 80 pantallas. Lo que hizo la diferencia:
+Measured in the prototype with Gemini 3.5 Flash-Lite: 70–80% of each update was waiting for the model's full
+response. Rendering, diffing and assembling the spec add up to under 25 ms, even with 80 screens. What made the
+difference:
 
-1. **Pedir el JSON en streaming y usar lo que ya cerró.** Con `Cortador`, cada pantalla, campo o relacionada que termina
-   de llegar se arma y se muestra; la respuesta entera es la única que se guarda. En el prototipo la primera pieza de
-   la frase más larga pasó de 4,1 s a 1,4–1,6 s, con la respuesta entera tardando 4 a 6 s.
-2. **Fijar el orden de las claves.** Sin `propertyOrdering` en el `responseJsonSchema`, Gemini escribe las claves en
-   orden alfabético y lo que define la estructura (las pantallas) llega al final. Los SDK de Google lo agregan solos;
-   si llamás a la API REST directo, agregalo vos.
-3. **Sin esperas artificiales entre parches,** y todos los parches de un paso en un solo pedazo del stream:
-   `useUIStream` hace un render por pedazo leído.
-4. **`loading` fijo en `Renderer`.** `ElementRenderer` es `React.memo` y compara `loading`: su cambio al empezar y al
-   terminar redibuja todo el árbol.
-5. **Contexto memoizado.** Un contexto propio que cambia de identidad atraviesa el memo de json-render y redibuja todas
-   las piezas (en el prototipo, cada 200 ms por el reloj y el nivel del micrófono).
-6. **La clave de cada pieza en las props** (`conClaves`), no buscada por `JSON.stringify` de las props en cada render
-   (lento, y chocaba si dos piezas eran iguales).
-7. **Fallar sin perder lo último.** `controller.error()` descarta lo que todavía no se leyó del stream: para deshacer lo
-   armado a medias y después mostrar el error, hay que esperar a que se vacíe la cola (`respuestaEnVivo().fallar`). Y
-   como `pull()` no se llama hasta que `start()` termina, el trabajo largo no puede vivir dentro de un `start` async.
-8. **Si el pedido se cancela, cortar con `AbortError`,** como un `fetch` de verdad: `useUIStream` lo ignora y no aplica
-   nada más de un análisis viejo.
+1. **Ask for the JSON as a stream and use what's already closed.** With `Cortador`, every screen, field or related
+   list that finishes arriving is assembled and shown; only the full response is saved. In the prototype, the first
+   piece of the longest sentence went from 4.1 s to 1.4–1.6 s, with the full response taking 4 to 6 s.
+2. **Pin the key order.** Without `propertyOrdering` in the `responseJsonSchema`, Gemini writes keys in alphabetical
+   order, and what defines the structure (the screens) arrives last. Google's SDKs add it for you; if you call the REST
+   API directly, add it yourself.
+3. **No artificial waits between patches,** and all patches of a step in a single stream chunk: `useUIStream` renders
+   once per chunk it reads.
+4. **Fixed `loading` on `Renderer`.** `ElementRenderer` is `React.memo` and compares `loading`: flipping it at the
+   start and at the end redraws the whole tree.
+5. **Memoized context.** Your own context value changing identity goes through json-render's memo and redraws every
+   piece (in the prototype, every 200 ms because of the clock and the mic level).
+6. **Each piece's key in its props** (`conClaves`), instead of looking it up with `JSON.stringify` of the props on
+   every render (slow, and it collided when two pieces were equal).
+7. **Fail without losing the last state.** `controller.error()` drops whatever hasn't been read from the stream yet:
+   to undo a half-built spec and then show the error, wait for the queue to drain (`respuestaEnVivo().fallar`). And
+   since `pull()` isn't called until `start()` finishes, long work can't live inside an async `start`.
+8. **If the request is cancelled, close with an `AbortError`,** like a real `fetch`: `useUIStream` ignores it and
+   doesn't apply anything else from a stale analysis.
 
-## Licencias
+## Licenses
 
-SLDS (CSS e íconos) se usa como dependencia de npm (`@salesforce-ux/design-system`), no se copia al repo; tiene su
-propia licencia (BSD-3 para el código, CC BY-ND 4.0 para íconos y fuentes). json-render es Apache-2.0.
+SLDS (CSS and icons) is used as an npm dependency (`@salesforce-ux/design-system`) and is not copied into the repo; it
+has its own license (BSD-3 for the code, CC BY-ND 4.0 for icons and fonts). json-render is Apache-2.0.
