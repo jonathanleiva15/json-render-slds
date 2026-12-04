@@ -7,6 +7,8 @@ A [json-render](https://github.com/vercel-labs/json-render) (0.23.2) catalog and
 record pages, list views, related lists, path, Kanban, forms and more. It also includes the pieces that let the spec
 build **while streaming** as a model generates it, as fast as possible.
 
+json-render is by [Chris Tate](https://github.com/ctate) at Vercel; [his post about it](https://x.com/ctatedev/status/2101022101750571357) is where the idea for this came from.
+
 It comes from the «Pantallas en vivo» prototype (mockups that build while someone explains a process in a meeting).
 Only the reusable parts are here: no app, no model, no audio. All example data is made up.
 

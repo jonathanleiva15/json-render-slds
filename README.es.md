@@ -7,6 +7,8 @@ blueprints de **SLDS** (Salesforce Lightning Design System 2.264), para maquetar
 LWC: páginas de registro, listas, relacionadas, path, Kanban, formularios y más. Más las piezas para que el spec se arme
 **en streaming** a medida que lo genera un modelo, lo más rápido posible.
 
+json-render es de [Chris Tate](https://github.com/ctate), en Vercel; la idea de esto salió de [su post](https://x.com/ctatedev/status/2101022101750571357).
+
 Salió del prototipo «Pantallas en vivo» (maquetas que se arman mientras se cuenta un proceso en una reunión). Acá queda
 solo lo reutilizable: ni la app, ni el modelo, ni el audio. Todos los datos de los ejemplos son inventados.
 
