@@ -5,6 +5,6 @@ export default defineConfig({
   root: import.meta.dirname,
   plugins: [react()],
   server: { port: 5341 },
-  // el CSS de SLDS usa `:nth-child(1 of .clase)`, que lightningcss no sabe minificar: sin minificar
+  // the SLDS CSS uses `:nth-child(1 of .class)`, which lightningcss can't minify: build without CSS minification
   build: { cssMinify: false },
 })

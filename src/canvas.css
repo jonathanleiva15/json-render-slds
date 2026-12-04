@@ -1,0 +1,102 @@
+/* SLDS canvas styles: they live inside the iframe, next to the SLDS CSS, without touching the host app. */
+html, body { margin: 0; background: #f3f3f3; }
+body { padding: 0.75rem; }
+.my-app { background: var(--slds-g-color-surface-container-2, #f3f3f3); border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  border-radius: 0.25rem; overflow: hidden; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); }
+.my-canvas { padding: 0.75rem; }
+.my-empty { padding: 2rem; text-align: center; }
+.my-screen { display: flex; flex-direction: column; gap: 0.75rem; }
+.my-column { display: flex; flex-direction: column; gap: 0.75rem; }
+.my-source { color: #706e6b; font-style: italic; }
+.my-block { background: var(--slds-g-color-surface-1, #fff); border-radius: 0.25rem; }
+.my-block.slds-path, .my-block > .slds-path { padding: 0.5rem; }
+.my-pending { padding: 0 0.75rem 0.5rem; color: #8c4b02; }
+.my-detail, .my-list { background: var(--slds-g-color-surface-1, #fff); border-radius: 0.25rem; padding: 0.25rem 0.75rem 0.75rem; }
+.my-list { padding: 0; overflow: hidden; }
+/* The table scrolls sideways in a narrow window (it used to be cut off: people couldn't read "Source" or "Note"). */
+.my-table-scroll { overflow-x: auto; }
+.my-cell-note { width: 24rem; white-space: normal; line-height: 1.35; }
+.my-cell-values { width: 12rem; white-space: normal; line-height: 1.35; }
+.my-cell-short { white-space: nowrap; }
+.my-list .slds-page-header { border-radius: 0; }
+.my-options { color: #706e6b; font-weight: 400; }
+.my-help { color: #8c4b02; }
+.my-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.my-card-warning { border-color: #fe9339; }
+.slds-tabs_default.my-block { padding: 0 0.75rem 0.5rem; }
+
+/* The create form looks like the Salesforce modal, but inside the canvas (it doesn't cover the app). */
+.my-static-modal { position: static; display: block; }
+.my-static-modal .slds-modal__container { margin: 0 auto; padding: 0; width: 100%; max-width: 46rem; height: auto; }
+.my-static-modal .slds-modal__content { overflow: visible; }
+
+/* What changed in the last update */
+.my-recent { animation: my-glow 2.4s ease-out; }
+@keyframes my-glow { 0% { box-shadow: inset 0 -3px 0 #0176d3; background: #e5f0fb; } 100% { box-shadow: none; } }
+
+/* The record page grid (main + sidebar) stays inside the canvas */
+.my-screen > .slds-grid.slds-gutters_small { margin-left: 0; margin-right: 0; }
+.my-screen > .slds-grid > .slds-col:first-child { padding-left: 0; }
+.my-screen > .slds-grid > .slds-col:last-child { padding-right: 0; }
+
+/* What the client said versus what is sample data */
+.my-said { display: inline-flex; vertical-align: middle; margin-left: 0.15rem; cursor: help; }
+.my-field-said .slds-form-element__label { font-weight: 700; color: var(--slds-g-color-on-surface-3, #181818); }
+.my-mockup-note { color: #706e6b; font-size: 0.75rem; }
+.my-mockup-button { cursor: not-allowed; }
+
+
+/* The app tabs scroll sideways when they don't fit (with a large font it happened even at 1440 px) */
+.slds-context-bar__secondary { overflow-x: auto; min-width: 0; scrollbar-width: thin;
+  /* hint that there are more tabs to the right: the edge fades out */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+.slds-context-bar__secondary .slds-grid { flex-wrap: nowrap; }
+.slds-context-bar__item { white-space: nowrap; }
+/* Narrow window: the app name on top and the tabs below */
+@media (max-width: 700px) {
+  body { padding: 0.5rem; }
+  .slds-context-bar { height: auto; flex-wrap: wrap; }
+  .slds-context-bar__secondary { max-width: 100%; }
+}
+/* A piece someone pointed at (from a transcript or a side panel) */
+.my-highlighted { outline: 3px solid #0176d3; outline-offset: 2px; border-radius: 0.25rem; transition: outline-color 1.2s; }
+/* What the client didn't say: sample value */
+.my-sample { color: #706e6b; }
+.my-proposed-tag { display: inline-block; margin-left: 0.25rem; padding: 0 0.3rem; border-radius: 0.2rem; background: #f3f3f3; color: #5c5c5c; font-size: 0.6875rem; font-weight: 400; }
+.my-multiline { white-space: pre-line; }
+
+/* Component gallery: the example with some room around it, and the icon grid. */
+.my-gallery-example { padding: 0.75rem; }
+.my-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.5rem; padding: 0.75rem; }
+.my-icon-cell { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--slds-g-color-surface-container-1, #fff);
+  border: 1px solid var(--slds-g-color-border-1, #e5e5e5); border-radius: var(--slds-g-radius-border-2, 0.25rem); min-width: 0; }
+.my-icon-cell .slds-text-body_small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Patterns (gallery). No blueprint of their own: metrics, Kanban and the wizard steps. */
+.my-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--slds-g-spacing-3, 0.75rem); padding-bottom: var(--slds-g-spacing-3, 0.75rem); }
+.my-metric { min-width: 0; padding: var(--slds-g-spacing-3, 0.75rem); border: 1px solid var(--slds-g-color-border-1, #e5e5e5);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem); background: var(--slds-g-color-surface-container-1, #fff); }
+.my-metric-value { margin: var(--slds-g-spacing-1, 0.25rem) 0; font-variant-numeric: tabular-nums; }
+.my-metric_success .my-metric-value { color: var(--slds-g-color-success-1, #2e844a); }
+.my-metric_warning .my-metric-value { color: var(--slds-g-color-warning-1, #8c4b02); }
+.my-metric_error .my-metric-value { color: var(--slds-g-color-error-1, #ba0517); }
+.my-metric_info .my-metric-value { color: var(--slds-g-color-accent-2, #0b5cab); }
+
+.my-kanban { display: flex; gap: var(--slds-g-spacing-3, 0.75rem); overflow-x: auto; padding: var(--slds-g-spacing-3, 0.75rem) 0; align-items: flex-start; }
+.my-kanban-column { flex: 1 0 10.5rem; min-width: 10.5rem; background: var(--slds-g-color-surface-container-2, #f3f3f3);
+  border-radius: var(--slds-g-radius-border-2, 0.25rem); padding: var(--slds-g-spacing-2, 0.5rem); }
+.my-kanban-header { padding: 0 var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem); }
+.my-kanban-cards { display: grid; gap: var(--slds-g-spacing-2, 0.5rem); }
+.my-kanban-card { margin: 0; padding: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-3, 0.75rem); background: var(--slds-g-color-surface-container-1, #fff);
+  border: 1px solid var(--slds-g-color-border-1, #e5e5e5); border-radius: var(--slds-g-radius-border-2, 0.25rem); }
+
+.my-wizard-progress { margin: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-4, 1rem) var(--slds-g-spacing-3, 0.75rem); max-width: none; }
+/* slds-progress__list comes with height: 100% and inside the canvas it takes the card's height */
+.my-wizard-progress > ol { height: auto; min-height: 1.5rem; }
+.my-wizard-steps { display: flex; flex-wrap: wrap; gap: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-4, 1rem); }
+.my-wizard-current { font-weight: var(--slds-g-font-weight-bold, 700); }
+.my-wizard-footer { display: flex; justify-content: flex-end; gap: var(--slds-g-spacing-2, 0.5rem); }
+
+.my-stage-guidance { padding: var(--slds-g-spacing-4, 1rem); border: 1px solid var(--slds-g-color-border-1, #e5e5e5); border-radius: var(--slds-g-radius-border-2, 0.25rem); }
+.my-guidance-fields { display: grid; gap: var(--slds-g-spacing-2, 0.5rem); }
